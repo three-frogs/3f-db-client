@@ -1,0 +1,18 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "3f-db-client",
+  "mainBinaryName": "3f-db-client",
+  "version": "0.1.10",
+  "identifier": "com.threefrogs.data-studio",
+  "build": { "frontendDist": "../dist", "beforeDevCommand": "npm run dev", "beforeBuildCommand": "npm run build", "devUrl": "http://localhost:1420" },
+  "app": {
+    "windows": [{ "title": "3f-db-client", "width": 1440, "height": 900, "minWidth": 1080, "minHeight": 660, "resizable": true, "center": true }],
+    "security": { "csp": "default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src ipc: http://ipc.localhost https://fonts.googleapis.com https://fonts.gstatic.com" }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "shortDescription": "Cross-platform database client",
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico"]
+  }
+}

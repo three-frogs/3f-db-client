@@ -1,0 +1,39 @@
+[package]
+name = "threef_db_client"
+version = "0.1.10"
+description = "Cross-platform database client"
+authors = ["3F"]
+edition = "2021"
+
+[lib]
+name = "threef_db_client_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+cc = "1"
+sqlite3mc-src = "207.1"
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+anyhow = "1"
+axum = "0.8"
+base64 = "0.22"
+chrono = "0.4"
+futures-util = "0.3"
+mongodb = "3.3"
+percent-encoding = "2"
+redis = { version = "0.32", features = ["tokio-rustls-comp", "tls-rustls-webpki-roots"] }
+rusqlite = { version = "0.32", features = ["in_gecko", "backup"] }
+rustls = { version = "0.23", default-features = false, features = ["aws_lc_rs"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sqlx = { version = "0.8.6", default-features = false, features = ["runtime-tokio", "tls-rustls-ring-webpki", "mysql", "postgres", "chrono", "uuid", "json", "bigdecimal", "ipnetwork"] }
+tauri-plugin-dialog = "2.9"
+tiberius = { version = "0.12", default-features = false, features = ["tds73", "rustls", "chrono"] }
+tokio = { version = "1", features = ["net", "sync", "time"] }
+tokio-util = { version = "0.7", features = ["compat"] }
+uuid = { version = "1", features = ["v4", "serde"] }
+
+[dev-dependencies]
+tempfile = "3"
